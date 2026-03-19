@@ -1,8 +1,8 @@
-# \#Sistema de Gestión de Pagos por Equipos
+# \##Sistema de Gestión de Pagos por Equipos
 
 # 
 
-# \#Proyecto de Portfolio
+# \##Proyecto de Portfolio
 
 # 
 
@@ -14,11 +14,11 @@
 
 # 
 
-# \#Descripción
+# \##Descripción
 
 # 
 
-# Sistema web desarrollado para gestionar los pagos realizados por distintos equipos de trabajo dentro de una empresa.  
+# Sistema web desarrollado para gestionar los pagos realizados por distintos equipos de trabajo dentro de una empresa.
 
 # Permite registrar gastos, administrar usuarios y generar reportes, aplicando control de acceso basado en roles.
 
@@ -28,7 +28,7 @@
 
 # 
 
-# \#Objetivo
+# \##Objetivo
 
 # 
 
@@ -40,7 +40,7 @@
 
 # 
 
-# \#Tecnologías utilizadas
+# \##Tecnologías utilizadas
 
 # 
 
@@ -62,7 +62,7 @@
 
 # 
 
-# \#Arquitectura
+# \##Arquitectura
 
 # 
 
@@ -92,7 +92,7 @@
 
 # 
 
-# \#Roles del sistema
+# \##Roles del sistema
 
 # 
 
@@ -112,23 +112,23 @@
 
 # 
 
-# \#Funcionalidades principales
+# \##Funcionalidades principales
 
 # 
 
-# \#RF1 – Login de usuarios
+# \##RF1 – Login de usuarios
 
 # \- Autenticación de usuarios en la aplicación MVC
 
 # 
 
-# \#RF2 – Gestión de tipos de gasto (Administrador)
+# \##RF2 – Gestión de tipos de gasto (Administrador)
 
 # \- Alta, baja y modificación de tipos de gasto
 
 # 
 
-# \#RF3 – Registro de pagos
+# \##RF3 – Registro de pagos
 
 # \- Carga de pagos por parte de usuarios
 
@@ -136,25 +136,25 @@
 
 # 
 
-# \#RF4 – Listado mensual de pagos (Gerente)
+# \##RF4 – Listado mensual de pagos (Gerente)
 
 # \- Visualización de pagos por período
 
 # 
 
-# \#RF5 – Alta de usuarios (Administrador / Gerente)
+# \##RF5 – Alta de usuarios (Administrador / Gerente)
 
 # \- Creación y gestión de usuarios
 
 # 
 
-# \#RF6 – Reporte de usuarios con altos gastos (Gerente)
+# \##RF6 – Reporte de usuarios con altos gastos (Gerente)
 
 # \- Filtrado de usuarios que superan un monto total dado
 
 # 
 
-# \#RF7 – API de consulta de pagos
+# \##RF7 – API de consulta de pagos
 
 # \- Endpoint Web API sin autenticación para obtener datos de pagos
 
@@ -164,7 +164,7 @@
 
 # 
 
-# \#Persistencia de datos
+# \##Persistencia de datos
 
 # 
 
@@ -178,7 +178,7 @@
 
 # 
 
-# \#Ejecución
+# \##Ejecución
 
 # 
 
@@ -196,7 +196,7 @@
 
 # 
 
-# \#Autor
+# \##Autor
 
 # 
 
