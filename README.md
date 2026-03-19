@@ -1,8 +1,8 @@
-# \##Sistema de Gestión de Pagos por Equipos
+# \#  Sistema de Gestión de Pagos por Equipos
 
 # 
 
-# \##Proyecto de Portfolio
+# \##  Proyecto de Portfolio
 
 # 
 
@@ -14,11 +14,11 @@
 
 # 
 
-# \##Descripción
+# \##  Descripción
 
 # 
 
-# Sistema web desarrollado para gestionar los pagos realizados por distintos equipos de trabajo dentro de una empresa.
+# Sistema web desarrollado para gestionar los pagos realizados por distintos equipos de trabajo dentro de una empresa.  
 
 # Permite registrar gastos, administrar usuarios y generar reportes, aplicando control de acceso basado en roles.
 
@@ -28,7 +28,7 @@
 
 # 
 
-# \##Objetivo
+# \##  Objetivo
 
 # 
 
@@ -40,7 +40,7 @@
 
 # 
 
-# \##Tecnologías utilizadas
+# \##  Tecnologías utilizadas
 
 # 
 
@@ -62,7 +62,7 @@
 
 # 
 
-# \##Arquitectura
+# \##  Arquitectura
 
 # 
 
@@ -78,13 +78,15 @@
 
 # Capas principales:
 
-# \- \*\*Dominio\*\*: entidades y reglas de negocio
+# 
 
-# \- \*\*Aplicación\*\*: casos de uso
+# \- \*\*Dominio\*\*: entidades y reglas de negocio  
 
-# \- \*\*Infraestructura\*\*: acceso a datos (Entity Framework)
+# \- \*\*Aplicación\*\*: casos de uso  
 
-# \- \*\*Presentación\*\*: MVC + Web API
+# \- \*\*Infraestructura\*\*: acceso a datos (Entity Framework)  
+
+# \- \*\*Presentación\*\*: MVC + Web API  
 
 # 
 
@@ -92,7 +94,7 @@
 
 # 
 
-# \##Roles del sistema
+# \##  Roles del sistema
 
 # 
 
@@ -112,49 +114,49 @@
 
 # 
 
-# \##Funcionalidades principales
+# \##  Funcionalidades principales
 
 # 
 
-# \##RF1 – Login de usuarios
+# \###  RF1 – Login de usuarios
 
 # \- Autenticación de usuarios en la aplicación MVC
 
 # 
 
-# \##RF2 – Gestión de tipos de gasto (Administrador)
+# \###  RF2 – Gestión de tipos de gasto (Administrador)
 
 # \- Alta, baja y modificación de tipos de gasto
 
 # 
 
-# \##RF3 – Registro de pagos
+# \###  RF3 – Registro de pagos
 
-# \- Carga de pagos por parte de usuarios
+# \- Carga de pagos por parte de usuarios  
 
-# \- Asociación a equipos de trabajo
+# \- Asociación a equipos de trabajo  
 
 # 
 
-# \##RF4 – Listado mensual de pagos (Gerente)
+# \###  RF4 – Listado mensual de pagos (Gerente)
 
 # \- Visualización de pagos por período
 
 # 
 
-# \##RF5 – Alta de usuarios (Administrador / Gerente)
+# \###  RF5 – Alta de usuarios (Administrador / Gerente)
 
 # \- Creación y gestión de usuarios
 
 # 
 
-# \##RF6 – Reporte de usuarios con altos gastos (Gerente)
+# \###  RF6 – Reporte de usuarios con altos gastos (Gerente)
 
 # \- Filtrado de usuarios que superan un monto total dado
 
 # 
 
-# \##RF7 – API de consulta de pagos
+# \###  RF7 – API de consulta de pagos
 
 # \- Endpoint Web API sin autenticación para obtener datos de pagos
 
@@ -164,7 +166,7 @@
 
 # 
 
-# \##Persistencia de datos
+# \##  Persistencia de datos
 
 # 
 
@@ -178,17 +180,17 @@
 
 # 
 
-# \##Ejecución
+# \##  Ejecución
 
 # 
 
-# 1\. Clonar el repositorio
+# 1\. Clonar el repositorio  
 
-# 2\. Configurar la base de datos
+# 2\. Configurar la base de datos  
 
-# 3\. Ejecutar la solución en Visual Studio
+# 3\. Ejecutar la solución en Visual Studio  
 
-# 4\. Iniciar proyecto MVC y Web API
+# 4\. Iniciar proyecto MVC y Web API  
 
 # 
 
@@ -196,7 +198,55 @@
 
 # 
 
-# \##Autor
+# \##  Acceso al sistema (usuarios de prueba)
+
+# 
+
+# Para facilitar la evaluación del sistema, se incluyen los siguientes usuarios de prueba:
+
+# 
+
+# | Email                    | Contraseña |
+
+# |--------------------------|------------|
+
+# | libsor@empresa.com       | 067811cc   |
+
+# | marrod@empresa.com       | 6d6cb40c   |
+
+# | carsos@empresa.com       | 7e23a869   |
+
+# | anagom@empresa.com       | 21212121   |
+
+# | luimar@empresa.com       | 6a95793d   |
+
+# | sopere@empresa.com       | 22334455   |
+
+# | matlop@empresa.com       | 33445566   |
+
+# | romaco@empresa.com       | 44556677   |
+
+# | joafer@empresa.com       | 55667788   |
+
+# | eleben@empresa.com       | 66778899   |
+
+# | chrcab@laempresa.com     | a89ea441   |
+
+# | fernun@laempresa.com     | 123123123  |
+
+# | fernun1702@laempresa.com | 23fc0423   |
+
+# 
+
+# >  Estos usuarios son únicamente para pruebas y están precargados en el sistema.
+
+# 
+
+# \---
+
+# 
+
+# \##  Autor
 
 # 
 
