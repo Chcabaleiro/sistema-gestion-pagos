@@ -1,0 +1,284 @@
+﻿@* @model IEnumerable<ClienteHttpMVC.DTOs.PagoDetalleDTO>
+
+@{
+    ViewData["Title"] = "Detalles del Pago";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<span>@ViewBag.Mensaje</span>
+
+@if (!Model.Any())
+{
+    <p>No se encontraron pagos para este usuario.</p>
+}
+else
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.First().Id)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Monto)</th>
+                <th>@Html.DisplayNameFor(model => model.First().Descripcion)</th>
+                <th>@Html.DisplayNameFor(model => model.First().MetodoPago)</th>
+                <th>@Html.DisplayNameFor(model => model.First().FechaPago)</th>
+                <th>@Html.DisplayNameFor(model => model.First().FechaDesde)</th>
+                <th>@Html.DisplayNameFor(model => model.First().FechaHasta)</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var pago in Model)
+            {
+                <tr>
+                    <td>@pago.Id</td>
+                    <td>@pago.Monto.ToString("C")</td>
+                    <td>@pago.Descripcion</td>
+                    <td>@pago.MetodoPago</td>
+                    <td>@(pago.FechaPago?.ToString("dd/MM/yyyy") ?? "-")</td>
+                    <td>@(pago.FechaDesde?.ToString("dd/MM/yyyy") ?? "-")</td>
+                    <td>@(pago.FechaHasta?.ToString("dd/MM/yyyy") ?? "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+ *@
+
+
+@model IEnumerable<ClienteHttpMVC.DTOs.PagoDetalleDTO>
+
+@{
+    ViewData["Title"] = "Detalles del Pago";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Sistema de Gestión de Pagos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #4361ee;
+            --bs-primary-rgb: 67, 97, 238;
+            --bs-success: #2ecc71;
+            --bs-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            min-height: 100vh;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .content-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .table thead th {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            color: white;
+            border: none;
+            padding: 1rem;
+            font-weight: 600;
+        }
+
+        .table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+            .table tbody tr:hover {
+                background-color: rgba(67, 97, 238, 0.05);
+            }
+
+        .table tbody td {
+            padding: 1rem;
+            vertical-align: middle;
+            border-color: #e9ecef;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #6c757d;
+        }
+
+        .empty-state-icon {
+            font-size: 4rem;
+            color: #dee2e6;
+            margin-bottom: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+            }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .amount-positive {
+            color: var(--bs-success);
+            font-weight: 600;
+        }
+
+        .badge-payment {
+            background: linear-gradient(135deg, var(--bs-success) 0%, #27ae60 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .text-muted-dash {
+            color: #6c757d;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <section class="header-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="bi bi-receipt me-3"></i>@ViewData["Title"]
+                    </h1>
+                    <p class="lead mb-0">Consulta y gestión de pagos del sistema</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-arrow-left me-2"></i>Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        @if (ViewBag.Mensaje != null && !string.IsNullOrEmpty(ViewBag.Mensaje.ToString()))
+        {
+            <div class="alert alert-info d-flex align-items-center mb-4" role="alert">
+                <i class="bi bi-info-circle-fill me-2 fs-5"></i>
+                <div>@ViewBag.Mensaje</div>
+            </div>
+        }
+
+        <div class="card content-card">
+            <div class="card-body">
+                @if (!Model.Any())
+                {
+                    <div class="empty-state">
+                        <div class="empty-state-icon">
+                            <i class="bi bi-receipt"></i>
+                        </div>
+                        <h3 class="h4 text-muted mb-3">No se encontraron pagos</h3>
+                        <p class="text-muted mb-4">No hay pagos registrados para este usuario en el sistema.</p>
+                        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">
+                            <i class="bi bi-house me-2"></i>Volver al Inicio
+                        </a>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th><i class="bi bi-hash me-1"></i>ID</th>
+                                    <th><i class="bi bi-currency-dollar me-1"></i>Monto</th>
+                                    <th><i class="bi bi-text-paragraph me-1"></i>Descripción</th>
+                                    <th><i class="bi bi-credit-card me-1"></i>Método de Pago</th>
+                                    <th><i class="bi bi-calendar-check me-1"></i>Fecha de Pago</th>
+                                    <th><i class="bi bi-calendar-range me-1"></i>Fecha Desde</th>
+                                    <th><i class="bi bi-calendar-range me-1"></i>Fecha Hasta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var pago in Model)
+                                {
+                                    <tr>
+                                        <td><strong>#@pago.Id</strong></td>
+                                        <td class="amount-positive"><strong>@pago.Monto.ToString("C")</strong></td>
+                                        <td>@pago.Descripcion</td>
+                                        <td>
+                                            <span class="badge-payment">@pago.MetodoPago</span>
+                                        </td>
+                                        <td>
+                                            @if (pago.FechaPago.HasValue)
+                                            {
+                                                @pago.FechaPago.Value.ToString("dd/MM/yyyy")
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted-dash">-</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (pago.FechaDesde.HasValue)
+                                            {
+                                                @pago.FechaDesde.Value.ToString("dd/MM/yyyy")
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted-dash">-</span>
+                                            }
+                                        </td>
+                                        <td>
+                                            @if (pago.FechaHasta.HasValue)
+                                            {
+                                                @pago.FechaHasta.Value.ToString("dd/MM/yyyy")
+                                            }
+                                            else
+                                            {
+                                                <span class="text-muted-dash">-</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mt-4">
+                        <div class="text-muted">
+                            <small>Mostrando <strong>@Model.Count()</strong> pagos registrados</small>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+﻿@*  @{
+    ViewData["Title"] = "Home Page";
+
+    var nombreUsuario = Context.Session.GetString("Nombre");
+    var emailUsuario = Context.Session.GetString("Email");
+
+}
+
+<div class="text-center mt-5">
+    @if (!string.IsNullOrEmpty(nombreUsuario))
+    {
+        <h1 class="display-1">¡Bienvenido, @emailUsuario</h1>
+        <p class="lead">Te damos la bienvenida a la plataforma.</p>
+    }
+    else
+    {
+        <h1 class="display-1">¡Bienvenido!</h1>
+        <p class="lead">Por favor, inicia sesión para acceder a tus funcionalidades.</p>
+        <a asp-controller="Usuarios" asp-action="Login" class="btn btn-primary btn-lg mt-3">Iniciar Sesión</a>
+    }
+</div>  *@
+
+@{
+    ViewData["Title"] = "Inicio - Sistema de Gestión de Pagos";
+    var nombreUsuario = Context.Session.GetString("Nombre");
+    var emailUsuario = Context.Session.GetString("Email");
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"]</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #4361ee;
+            --bs-primary-rgb: 67, 97, 238;
+            --bs-secondary: #6c757d;
+            --bs-success: #2ecc71;
+            --bs-info: #4cc9f0;
+            --bs-warning: #f39c12;
+            --bs-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+            .hero-section::before {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(255, 255, 255, 0.1);
+                background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            }
+
+        .display-1 {
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            font-weight: 300;
+        }
+
+        .user-card {
+            margin-top: -100px;
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+            .user-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .user-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -40px auto 20px;
+            box-shadow: 0 10px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            height: 100%;
+            border-top: 4px solid var(--bs-primary);
+        }
+
+            .feature-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .stats-section {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+        }
+
+        .stat-card {
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+            }
+
+        .btn-success {
+            border-radius: 50px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-success:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(46, 204, 113, 0.3);
+            }
+
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .role-badge {
+            font-size: 0.8rem;
+            padding: 0.3rem 0.8rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero-section text-white py-5">
+        <div class="container py-5">
+            <div class="row align-items-center py-5">
+                <div class="col-lg-8 mx-auto text-center">
+                    @if (!string.IsNullOrEmpty(nombreUsuario))
+                    {
+                        <h1 class="display-1 fw-bold mb-4">¡Bienvenido/a, <span class="text-warning">@nombreUsuario</span>!</h1>
+                        <p class="lead mb-4">Sistema de Gestión de Pagos por Equipos</p>
+                    }
+                    else
+                    {
+                        <h1 class="display-1 fw-bold mb-4">Sistema de Gestión de Pagos</h1>
+                        <p class="lead mb-4">Controla y organiza los gastos de tus equipos de trabajo</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-6 col-md-8">
+                @if (!string.IsNullOrEmpty(nombreUsuario))
+                {
+                    <div class="card user-card floating">
+                        <div class="user-icon text-white">
+                            <i class="bi bi-person-check fs-2"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="card-title mb-3">Hola, @emailUsuario</h3>
+                            <span class="badge bg-success role-badge mb-3">Usuario Autenticado</span>
+                            <p class="card-text text-muted mb-4">Tu sesión está activa. Accede a las funcionalidades del sistema.</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <script>
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const headers = document.querySelectorAll('header, .header, nav.navbar');
+                            headers.forEach(header => {
+                                header.style.display = 'none';
+                            });
+
+                            // Asegurar que el body ocupe toda la pantalla
+                            document.body.style.margin = '0';
+                            document.body.style.padding = '0';
+                        });
+                    </script>
+
+                    <div class="card user-card">
+                        <div class="user-icon text-white pulse">
+                            <i class="bi bi-currency-exchange fs-2"></i>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <h3 class="card-title mb-3">Accede al Sistema</h3>
+                            <p class="card-text text-muted mb-4">Inicia sesión para gestionar los pagos de tu equipo.</p>
+                            <div class="d-grid">
+                                <a asp-controller="Usuarios" asp-action="Login" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar Sesión
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row text-center mb-5">
+                <div class="col-lg-8 mx-auto">
+                    <h2 class="display-4 fw-bold mb-3 text-gradient">Funcionalidades del Sistema</h2>
+                    <p class="lead text-muted">Gestiona eficientemente los pagos de tu organización</p>
+                </div>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-shield-lock fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Gestión de Acceso</h4>
+                            <p class="card-text text-muted">Sistema seguro de autenticación con diferentes roles de usuario.</p>
+                            <span class="badge bg-primary">Todos los usuarios</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-search fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Consulta de Pagos</h4>
+                            <p class="card-text text-muted">Visualiza todos los pagos realizados por usuario o equipo.</p>
+                            <span class="badge bg-info">Empleados y Gerentes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-key fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Gestión de Usuarios</h4>
+                            <p class="card-text text-muted">Reset de contraseñas y administración de cuentas de usuario.</p>
+                            <span class="badge bg-warning text-dark">Administradores</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-graph-up fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Análisis de Equipos</h4>
+                            <p class="card-text text-muted">Identifica equipos con pagos únicos superiores a montos específicos.</p>
+                            <span class="badge bg-info">Gerentes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-plus-square fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Registro de Pagos</h4>
+                            <p class="card-text text-muted">Alta de nuevos pagos con tipos de gasto y métodos de pago predefinidos.</p>
+                            <span class="badge bg-success">Todos los roles</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4">
+                    <div class="card feature-card h-100">
+                        <div class="card-body text-center p-4">
+                            <div class="feature-icon text-white mb-3">
+                                <i class="bi bi-clipboard-data fs-3"></i>
+                            </div>
+                            <h4 class="card-title mb-3">Sistema de Auditoría</h4>
+                            <p class="card-text text-muted">Información completa de auditoría y trazabilidad de operaciones.</p>
+                            <span class="badge bg-warning text-dark">Administradores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section text-white py-5">
+        <div class="container py-4">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card">
+                        <div class="display-6 fw-bold mb-2">
+                            <i class="bi bi-people"></i>
+                        </div>
+                        <div class="h5">Gestión por Equipos</div>
+                        <p class="mt-2 mb-0 opacity-75">Organiza pagos por equipos de trabajo</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card">
+                        <div class="display-6 fw-bold mb-2">
+                            <i class="bi bi-credit-card"></i>
+                        </div>
+                        <div class="h5">Múltiples Métodos</div>
+                        <p class="mt-2 mb-0 opacity-75">Diferentes formas de pago disponibles</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="stat-card">
+                        <div class="display-6 fw-bold mb-2">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="h5">Sistema Seguro</div>
+                        <p class="mt-2 mb-0 opacity-75">Roles y permisos definidos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

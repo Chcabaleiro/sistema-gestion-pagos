@@ -1,0 +1,124 @@
+﻿@model CasosUso.DTOs.PagoDTO
+
+@{
+    ViewData["Title"] = "Crear Pago";
+    var tiposGasto = ViewBag.TiposGasto as IEnumerable<LogicaNegocio.EntidadesDominio.TipoGasto>;
+}
+
+<h1>Crear Pago</h1>
+
+@if (ViewBag.MensajeExito != null)
+{
+    <div class="alert alert-success">@ViewBag.MensajeExito</div>
+}
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-danger mt-2">@ViewBag.Mensaje</div>
+}
+
+<h4>Pago</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create" method="post">
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="Monto" class="control-label"></label>
+                <input asp-for="Monto" class="form-control" type="number" step="0.01" />
+                <span asp-validation-for="Monto" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="TipoGastoId" class="control-label">Tipo de Gasto</label>
+                <select asp-for="TipoGastoId" class="form-control">
+                    <option value="">--Seleccione--</option>
+                    @foreach (var tg in tiposGasto)
+                    {
+                        <option value="@tg.Id">@tg.Nombre</option>
+                    }
+                </select>
+                <span asp-validation-for="TipoGastoId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Descripcion" class="control-label"></label>
+                <input asp-for="Descripcion" class="form-control" />
+                <span asp-validation-for="Descripcion" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="MetodoPago" class="control-label">Método de Pago</label>
+                <select asp-for="MetodoPago" class="form-control">
+                    <option value="">--Seleccione--</option>
+                    <option value="1">Crédito</option>
+                    <option value="2">Efectivo</option>
+                </select>
+                <span asp-validation-for="MetodoPago" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mt-2">
+                <input asp-for="EsRecurrente" class="form-check-input" type="checkbox" id="esRecurrente" />
+                <label class="form-check-label" for="esRecurrente">Pago Recurrente</label>
+            </div>
+
+            <div id="pagoUnico" class="pago-tipo mt-2">
+                <div class="form-group">
+                    <label asp-for="FechaPago" class="control-label">Fecha de Pago</label>
+                    <input asp-for="FechaPago" class="form-control" type="date" />
+                    <span asp-validation-for="FechaPago" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="NumeroRecibo" class="control-label">Número de Recibo</label>
+                    <input asp-for="NumeroRecibo" class="form-control" />
+                    <span asp-validation-for="NumeroRecibo" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div id="pagoRecurrente" class="pago-tipo mt-2" style="display:none;">
+                <div class="form-group">
+                    <label asp-for="FechaDesde" class="control-label">Desde</label>
+                    <input asp-for="FechaDesde" class="form-control" type="date" />
+                    <span asp-validation-for="FechaDesde" class="text-danger"></span>
+                </div>
+                <div class="form-group">
+                    <label asp-for="FechaHasta" class="control-label">Hasta</label>
+                    <input asp-for="FechaHasta" class="form-control" type="date" />
+                    <span asp-validation-for="FechaHasta" class="text-danger"></span>
+                </div>
+            </div>
+
+            <div class="form-group mt-3">
+                <button type="submit" class="btn btn-primary">Crear</button>
+                <a asp-action="Index" asp-controller="Home">Volver al inicio</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const esRecurrente = document.getElementById('esRecurrente');
+        const pagoUnico = document.getElementById('pagoUnico');
+        const pagoRecurrente = document.getElementById('pagoRecurrente');
+
+        function togglePago() {
+            if (esRecurrente.checked) {
+                pagoRecurrente.style.display = 'block';
+                pagoUnico.style.display = 'none';
+            } else {
+                pagoRecurrente.style.display = 'none';
+                pagoUnico.style.display = 'block';
+            }
+        }
+
+        esRecurrente.addEventListener('change', togglePago);
+        togglePago();
+    </script>
+
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

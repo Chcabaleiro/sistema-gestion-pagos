@@ -1,0 +1,51 @@
+﻿@model IEnumerable<CasosUso.DTOs.UsuarioDTO>
+
+@{
+    ViewData["Title"] = "Usuarios con Pagos Superiores a un Monto";
+    var usuarios = Model;
+}
+
+<h1>Usuarios con Pagos Superiores a un Monto</h1>
+
+<form asp-action="ListadoPorMonto" method="post" class="mb-3 row g-2">
+    <div class="col-auto">
+        <input type="number" name="monto" placeholder="Monto minimo" step="0.01" class="form-control" />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+    </div>
+</form>
+
+@if (usuarios == null || !usuarios.Any())
+{
+    <div class="alert alert-info mt-2">
+        No hay usuarios que hayan realizado pagos por encima del monto ingresado.
+    </div>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Email</th>
+                <th>Rol</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var u in usuarios)
+            {
+                <tr>
+                    <td>@u.Id</td>
+                    <td>@u.Nombre</td>
+                    <td>@u.Apellido</td>
+                    <td>@u.Email</td>
+                    <td>@u.RolUsuario</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+

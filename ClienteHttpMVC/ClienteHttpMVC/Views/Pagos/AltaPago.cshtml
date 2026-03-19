@@ -1,0 +1,476 @@
+﻿@* @model ClienteHttpMVC.DTOs.PagoDTO
+
+@{
+    ViewData["Title"] = "Nuevo Pago";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-warning">@ViewBag.Mensaje</div>
+}
+
+@if (ViewBag.MensajeExito != null)
+{
+    <div class="alert alert-success">@ViewBag.MensajeExito</div>
+}
+
+@if (ViewBag.DebugInfo != null)
+{
+    <div style="background: #ffe6e6; border: 1px solid red; padding: 10px; margin: 10px 0;">
+        <strong>DEBUG:</strong> @ViewBag.DebugInfo
+    </div>
+}
+
+<form asp-action="AltaPago" method="post">
+    <div class="form-group mb-3">
+        <label asp-for="Monto" class="form-label">Monto</label>
+        <input asp-for="Monto" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Monto" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="TipoGastoId" class="form-label">Tipo de Gasto</label>
+        <select asp-for="TipoGastoId" class="form-control">
+            <option value="">Seleccionar tipo de gasto...</option>
+            @if (ViewBag.TiposGasto != null)
+            {
+                foreach (var tipo in ViewBag.TiposGasto)
+                {
+                    <option value="@tipo.Id">@tipo.Nombre</option>
+                }
+            }
+        </select>
+        <span asp-validation-for="TipoGastoId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="Descripcion" class="form-label">Descripción</label>
+        <input asp-for="Descripcion" class="form-control" />
+        <span asp-validation-for="Descripcion" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mb-3">
+        <label asp-for="MetodoPago" class="form-label">Método de Pago</label>
+        <select asp-for="MetodoPago" class="form-control">
+            <option value="">Seleccionar...</option>
+            <option value="1">Crédito</option>
+            <option value="2">Efectivo</option>
+        </select>
+        <span asp-validation-for="MetodoPago" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="esRecurrente" class="form-check-input" type="checkbox" value="true" />
+        <label asp-for="esRecurrente" class="form-check-label">¿Es pago recurrente?</label>
+    </div>
+
+    <div id="pagoUnico">
+        <div class="form-group mb-3">
+            <label asp-for="FechaPago" class="form-label">Fecha de Pago</label>
+            <input asp-for="FechaPago" class="form-control" type="date" />
+            <span asp-validation-for="FechaPago" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="numeroRecibo" class="form-label">Número de Recibo</label>
+            <input asp-for="numeroRecibo" class="form-control" placeholder="REC001" />
+        </div>
+    </div>
+
+    <div id="pagoRecurrente" style="display: none;">
+        <div class="form-group mb-3">
+            <label asp-for="FechaDesde" class="form-label">Fecha Desde</label>
+            <input asp-for="FechaDesde" class="form-control" type="date" />
+            <span asp-validation-for="FechaDesde" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="FechaHasta" class="form-label">Fecha Hasta</label>
+            <input asp-for="FechaHasta" class="form-control" type="date" />
+            <span asp-validation-for="FechaHasta" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary">Crear Pago</button>
+        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <script>
+        const esRecurrente = document.getElementById('esRecurrente');
+        const pagoUnico = document.getElementById('pagoUnico');
+        const pagoRecurrente = document.getElementById('pagoRecurrente');
+
+        function togglePago() {
+            if (esRecurrente.checked) {
+                pagoRecurrente.style.display = 'block';
+                pagoUnico.style.display = 'none';
+            } else {
+                pagoRecurrente.style.display = 'none';
+                pagoUnico.style.display = 'block';
+            }
+        }
+
+        esRecurrente.addEventListener('change', togglePago);
+        togglePago();
+    </script>
+
+    <partial name="_ValidationScriptsPartial" />
+} *@
+
+
+@model ClienteHttpMVC.DTOs.PagoDTO
+
+@{
+    ViewData["Title"] = "Nuevo Pago";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewData["Title"] - Sistema de Gestión de Pagos</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bs-primary: #4361ee;
+            --bs-primary-rgb: 67, 97, 238;
+            --bs-success: #2ecc71;
+            --bs-warning: #f39c12;
+            --bs-dark: #2c3e50;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f5f7ff 0%, #e3e9ff 100%);
+            min-height: 100vh;
+        }
+
+        .header-section {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            color: white;
+            padding: 3rem 0;
+            margin-bottom: 2rem;
+        }
+
+        .form-card {
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+            .form-card:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            }
+
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid var(--bs-primary);
+        }
+
+        .form-control {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+            .form-control:focus {
+                border-color: var(--bs-primary);
+                box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+            }
+
+        .form-select {
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+            .form-select:focus {
+                border-color: var(--bs-primary);
+                box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+            }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--bs-primary) 0%, #3a0ca3 100%);
+            border: none;
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+            .btn-primary:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+            }
+
+        .btn-secondary {
+            border-radius: 10px;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .alert {
+            border-radius: 10px;
+            border: none;
+        }
+
+        .form-check-input:checked {
+            background-color: var(--bs-primary);
+            border-color: var(--bs-primary);
+        }
+
+        .form-check-input:focus {
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 0.2rem rgba(67, 97, 238, 0.25);
+        }
+
+        .payment-type-section {
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8edff 100%);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 2px dashed var(--bs-primary);
+        }
+
+        .section-title {
+            color: var(--bs-primary);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .debug-info {
+            background: #ffe6e6;
+            border: 1px solid #e74c3c;
+            border-radius: 10px;
+            padding: 1rem;
+            margin: 1rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="header-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h1 class="display-5 fw-bold mb-3">
+                        <i class="bi bi-plus-circle me-3"></i>@ViewData["Title"]
+                    </h1>
+                    <p class="lead mb-0">Registra un nuevo pago en el sistema</p>
+                </div>
+                <div class="col-md-4 text-md-end">
+                    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-arrow-left me-2"></i>Volver al Inicio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        @if (ViewBag.Mensaje != null)
+        {
+            <div class="alert alert-warning d-flex align-items-center mb-4" role="alert">
+                <i class="bi bi-exclamation-triangle-fill me-2 fs-5"></i>
+                <div>@ViewBag.Mensaje</div>
+            </div>
+        }
+
+        @if (ViewBag.MensajeExito != null)
+        {
+            <div class="alert alert-success d-flex align-items-center mb-4" role="alert">
+                <i class="bi bi-check-circle-fill me-2 fs-5"></i>
+                <div>@ViewBag.MensajeExito</div>
+            </div>
+        }
+
+        @if (ViewBag.DebugInfo != null)
+        {
+            <div class="debug-info">
+                <strong>DEBUG:</strong> @ViewBag.DebugInfo
+            </div>
+        }
+
+        <div class="card form-card">
+            <div class="card-body p-4">
+                <form asp-action="AltaPago" method="post">
+                    <div class="form-section">
+                        <h3 class="section-title">
+                            <i class="bi bi-info-circle"></i>Información Básica del Pago
+                        </h3>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Monto" class="form-label fw-semibold">
+                                        <i class="bi bi-currency-dollar me-1"></i>Monto
+                                    </label>
+                                    <input asp-for="Monto" class="form-control" type="number" step="0.01" placeholder="0.00" />
+                                    <span asp-validation-for="Monto" class="text-danger small"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="TipoGastoId" class="form-label fw-semibold">
+                                        <i class="bi bi-tags me-1"></i>Tipo de Gasto
+                                    </label>
+                                    <select asp-for="TipoGastoId" class="form-select">
+                                        <option value="">Seleccionar tipo de gasto...</option>
+                                        @if (ViewBag.TiposGasto != null)
+                                        {
+                                            foreach (var tipo in ViewBag.TiposGasto)
+                                            {
+                                                <option value="@tipo.Id">@tipo.Nombre</option>
+                                            }
+                                        }
+                                    </select>
+                                    <span asp-validation-for="TipoGastoId" class="text-danger small"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Descripcion" class="form-label fw-semibold">
+                                <i class="bi bi-text-paragraph me-1"></i>Descripción
+                            </label>
+                            <input asp-for="Descripcion" class="form-control" placeholder="Describe el propósito del pago..." />
+                            <span asp-validation-for="Descripcion" class="text-danger small"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="MetodoPago" class="form-label fw-semibold">
+                                <i class="bi bi-credit-card me-1"></i>Método de Pago
+                            </label>
+                            <select asp-for="MetodoPago" class="form-select">
+                                <option value="">Seleccionar método...</option>
+                                <option value="1">Crédito</option>
+                                <option value="2">Efectivo</option>
+                            </select>
+                            <span asp-validation-for="MetodoPago" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="payment-type-section">
+                        <h3 class="section-title">
+                            <i class="bi bi-calendar-event"></i>Configuración del Pago
+                        </h3>
+
+                        <div class="form-check form-switch mb-4">
+                            <input asp-for="esRecurrente" class="form-check-input" type="checkbox" role="switch" value="true" style="transform: scale(1.2);" />
+                            <label asp-for="esRecurrente" class="form-check-label fw-semibold fs-6">
+                                ¿Es pago recurrente?
+                            </label>
+                        </div>
+
+                        <div id="pagoUnico">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="FechaPago" class="form-label fw-semibold">
+                                            <i class="bi bi-calendar-check me-1"></i>Fecha de Pago
+                                        </label>
+                                        <input asp-for="FechaPago" class="form-control" type="date" />
+                                        <span asp-validation-for="FechaPago" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="numeroRecibo" class="form-label fw-semibold">
+                                            <i class="bi bi-receipt me-1"></i>Número de Recibo
+                                        </label>
+                                        <input asp-for="numeroRecibo" class="form-control" placeholder="REC001" />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="pagoRecurrente" style="display: none;">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="FechaDesde" class="form-label fw-semibold">
+                                            <i class="bi bi-calendar-range me-1"></i>Fecha Desde
+                                        </label>
+                                        <input asp-for="FechaDesde" class="form-control" type="date" />
+                                        <span asp-validation-for="FechaDesde" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="mb-3">
+                                        <label asp-for="FechaHasta" class="form-label fw-semibold">
+                                            <i class="bi bi-calendar-range me-1"></i>Fecha Hasta
+                                        </label>
+                                        <input asp-for="FechaHasta" class="form-control" type="date" />
+                                        <span asp-validation-for="FechaHasta" class="text-danger small"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-end mt-4">
+                        <a asp-action="Index" asp-controller="Home" class="btn btn-secondary btn-lg">
+                            <i class="bi bi-x-circle me-2"></i>Cancelar
+                        </a>
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-check-circle me-2"></i>Crear Pago
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const esRecurrente = document.getElementById('esRecurrente');
+        const pagoUnico = document.getElementById('pagoUnico');
+        const pagoRecurrente = document.getElementById('pagoRecurrente');
+
+        function togglePago() {
+            if (esRecurrente.checked) {
+                pagoRecurrente.style.display = 'block';
+                pagoUnico.style.display = 'none';
+            } else {
+                pagoRecurrente.style.display = 'none';
+                pagoUnico.style.display = 'block';
+            }
+        }
+
+        esRecurrente.addEventListener('change', togglePago);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            togglePago();
+        });
+    </script>
+
+    <!-- Validation Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validate/1.19.3/jquery.validate.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-validation-unobtrusive/3.2.12/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>
